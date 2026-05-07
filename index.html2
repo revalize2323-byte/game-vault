@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stark Industries - Game Vault</title>
+    <style>
+        body { background-color: #050505; color: #00d4ff; font-family: 'Consolas', monospace; margin: 0; overflow: hidden; height: 100vh; }
+        .grid { display: grid; grid-template-columns: repeat(2, 200px); gap: 30px; justify-content: center; align-items: center; height: 100vh; }
+        .card { border: 1px solid #004455; padding: 30px; cursor: pointer; text-align: center; background: #000; transition: 0.3s; }
+        .card:hover { background: #00d4ff; color: #000; }
+        #viewport { display: none; width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; background: #000; }
+        iframe { width: 100%; height: 100%; border: none; }
+        #esc { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: #00d4ff; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <div id="viewport">
+        <iframe id="frame" src=""></iframe>
+        <div id="esc">TAP [ESC] TO RETURN TO VAULT</div>
+    </div>
+
+    <div class="grid" id="menu">
+        <div class="card" onclick="launch('https://github.io')">
+            <h2>OvO 1</h2>
+        </div>
+        <div class="card" onclick="launch('https://gitlab.io')">
+            <h2>OvO Dimensions</h2>
+        </div>
+    </div>
+
+    <script>
+        function launch(url) {
+            document.getElementById('frame').src = url;
+            document.getElementById('viewport').style.display = 'block';
+            document.getElementById('menu').style.display = 'none';
+        }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                document.getElementById('frame').src = "";
+                document.getElementById('viewport').style.display = 'none';
+                document.getElementById('menu').style.display = 'grid';
+            }
+        });
+    </script>
+</body>
+</html>
